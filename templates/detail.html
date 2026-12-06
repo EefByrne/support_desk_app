@@ -4,10 +4,11 @@
     <div class="top-row">
         <h1>Ticket #{{ ticket['id'] }}</h1>
         <a class="button" href="{{ url_for('edit_ticket', ticket_id=ticket['id']) }}">
-            Edit ticket
+            <span class="material-symbols-outlined" aria-hidden="true">edit</span>Edit ticket
         </a>
     </div>
 
+    <!-- Core ticket fields and current workflow status. -->
     <dl class="meta ticket-details">
         <dt>Name</dt>
         <dd>{{ ticket['name'] }}</dd>
@@ -20,12 +21,20 @@
 
         <dt>Status</dt>
         <dd>
+            {% set status_icon = {
+                'Open': 'radio_button_unchecked',
+                'In Progress': 'pending',
+                'Resolved': 'task_alt',
+                'Closed': 'lock'
+            }.get(ticket['status'], 'help') %}
             <span class="badge badge-{{ ticket['status']|lower|replace(' ', '-') }}">
+                <span class="material-symbols-outlined" aria-hidden="true">{{ status_icon }}</span>
                 {{ ticket['status'] }}
             </span>
         </dd>
     </dl>
 
+    <!-- Full description and return navigation. -->
     <h2 id="description-heading">Description</h2>
 
     <dl class="ticket-description">
@@ -34,6 +43,6 @@
     </dl>
 
     <div class="actions">
-        <a class="button secondary" href="{{ url_for('list_tickets') }}">Back to tickets</a>
+        <a class="button secondary" href="{{ url_for('list_tickets') }}"><span class="material-symbols-outlined" aria-hidden="true">arrow_back</span>Back to tickets</a>
     </div>
 {% endblock %}

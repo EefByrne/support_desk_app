@@ -4,17 +4,23 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>{% block title %}SupportDesk{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,400,0,0" rel="stylesheet">
     <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
 <body>
     <!-- Top navigation for the application shell. -->
     <header class="topbar">
         <div class="container nav">
-            <a href="{{ url_for('index') }}" class="brand">SupportDesk</a>
+            <div class="brand-group">
+                <img class="jams-img" src="{{ url_for('static', filename='images/jams.png') }}" alt="JAMS">
+                <a href="{{ url_for('index') }}" class="brand">JAMS Support Desk</a>
+            </div>
             <nav class="nav-links">
-                <a href="{{ url_for('index') }}">Home</a>
-                <a href="{{ url_for('list_tickets') }}">Tickets</a>
-                <a href="{{ url_for('create_ticket') }}">New ticket</a>
+                <a href="{{ url_for('index') }}"><span class="material-symbols-outlined" aria-hidden="true">home</span>Home</a>
+                <a href="{{ url_for('list_tickets') }}"><span class="material-symbols-outlined" aria-hidden="true">confirmation_number</span>Tickets</a>
+                <a href="{{ url_for('create_ticket') }}"><span class="material-symbols-outlined" aria-hidden="true">add_circle</span>New ticket</a>
             </nav>
         </div>
     </header>
@@ -36,9 +42,9 @@
     </main>
 
     <!-- Footer with a simple app label. -->
-    <footer class="container footer">
+    <center><footer class="container footer">
         © 2026 SupportDesk
-    </footer>
+    </footer></center>
 
     <script src="{{ url_for('static', filename='script.js') }}"></script>
 </body>

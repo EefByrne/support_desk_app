@@ -4,7 +4,7 @@
     <!-- Ticket list page with a quick create action. -->
     <div class="top-row">
         <h1>Tickets</h1>
-        <a class="button" href="{{ url_for('create_ticket') }}">New ticket</a>
+        <a class="button" href="{{ url_for('create_ticket') }}"><span class="material-symbols-outlined" aria-hidden="true">add</span>New ticket</a>
     </div>
 
     {% if tickets %}
@@ -21,21 +21,31 @@
                         <th>Name</th>
                         <th>Email</th>
                         <th>Subject</th>
-                        <th>Description</th>
                         <th>Status</th>
                         <th></th>
                     </tr>
                 </thead>
                 <tbody>
                     {% for t in tickets %}
+                        <!-- Match each ticket status with its visual icon. -->
+                        {% set status_icon = {
+                            'Open': 'radio_button_unchecked',
+                            'In Progress': 'pending',
+                            'Resolved': 'task_alt',
+                            'Closed': 'lock'
+                        }.get(t['status'], 'help') %}
                         <tr>
                             <td>{{ t['id'] }}</td>
                             <td>{{ t['name'] }}</td>
                             <td>{{ t['email'] }}</td>
                             <td>{{ t['subject'] }}</td>
-                            <td>{{ t['description'] }}</td>
-                            <td><span class="badge badge-{{ t['status']|lower|replace(' ', '-') }}">{{ t['status'] }}</span></td>
-                            <td><a href="{{ url_for('detail_ticket', ticket_id=t['id']) }}">View</a></td>
+                            <td>
+                                <span class="badge badge-{{ t['status']|lower|replace(' ', '-') }}">
+                                    <span class="material-symbols-outlined" aria-hidden="true">{{ status_icon }}</span>
+                                    {{ t['status'] }}
+                                </span>
+                            </td>
+                            <td><a href="{{ url_for('detail_ticket', ticket_id=t['id']) }}"><span class="material-symbols-outlined" aria-hidden="true">visibility</span>View</a></td>
                             
                         </tr>
                     {% endfor %}

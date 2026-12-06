@@ -4,11 +4,12 @@
     <!-- Form used to submit a new support request. -->
     <h1>New ticket</h1>
 
+    <!-- Requester details and issue information. -->
     <form method="POST" action="{{ url_for('create_ticket') }}" class="ticket-form" novalidate>
         <p class="required-note">(* indicates required field)</p>
 
         <div class="form-row">
-            <label for="name">
+            <label for="name"><span class="material-symbols-outlined" aria-hidden="true">person</span>
                 Name <span class="required-marker" aria-hidden="true">*</span>
             </label>
 
@@ -23,7 +24,7 @@
         </div>
         
         <div class="form-row">
-            <label for="email">
+            <label for="email"><span class="material-symbols-outlined" aria-hidden="true">mail</span>
                 Email <span class="required-marker" aria-hidden="true">*</span>
             </label>
 
@@ -42,7 +43,7 @@
         </div>
 
         <div class="form-row">
-            <label for="subject">
+            <label for="subject"><span class="material-symbols-outlined" aria-hidden="true">title</span>
                 Subject <span class="required-marker" aria-hidden="true">*</span>
             </label>
 
@@ -68,7 +69,7 @@
         </div>
 
         <div class="form-row">
-            <label for="description">
+            <label for="description"><span class="material-symbols-outlined" aria-hidden="true">description</span>
                 Description <span class="required-marker" aria-hidden="true">*</span>
             </label>
 
@@ -90,6 +91,6 @@
             <output id="description-announcement" for="description" class="visually-hidden" aria-live="polite" aria-atomic="true"></output>
         </div>
 
-        <button type="submit" class="button">Submit</button>
+        <button type="submit" class="button"><span class="material-symbols-outlined" aria-hidden="true">send</span>Submit</button>
     </form>
 {% endblock %}

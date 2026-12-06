@@ -4,11 +4,12 @@
     <!-- Form to update an existing support ticket. -->
     <h1>Edit ticket</h1>
 
+    <!-- Editable ticket fields, workflow status, and save actions. -->
     <form method="POST" action="{{ url_for('edit_ticket', ticket_id=ticket['id']) }}" class="ticket-form" novalidate>
         <p class="required-note">(* indicates required field)</p>
         
         <div class="form-row">
-            <label for="name">
+            <label for="name"><span class="material-symbols-outlined" aria-hidden="true">person</span>
                 Name <span class="required-marker" aria-hidden="true">*</span>
             </label>
 
@@ -23,7 +24,7 @@
         </div>
         
         <div class="form-row">
-            <label for="email">
+            <label for="email"><span class="material-symbols-outlined" aria-hidden="true">mail</span>
                 Email <span class="required-marker" aria-hidden="true">*</span>
             </label>
 
@@ -42,7 +43,7 @@
         </div>
 
        <div class="form-row">
-            <label for="subject">
+            <label for="subject"><span class="material-symbols-outlined" aria-hidden="true">title</span>
                 Subject <span class="required-marker" aria-hidden="true">*</span>
             </label>
 
@@ -67,7 +68,7 @@
         </div>
 
         <div class="form-row">
-            <label for="description">
+            <label for="description"><span class="material-symbols-outlined" aria-hidden="true">description</span>
                 Description <span class="required-marker" aria-hidden="true">*</span>
             </label>
 
@@ -91,7 +92,7 @@
         </div>
 
        <div class="form-row">
-            <label for="status">Status</label>
+            <label for="status"><span class="material-symbols-outlined" aria-hidden="true">flag</span>Status</label>
 
             <select id="status" name="status" aria-describedby="status-error"
             aria-invalid="{{ 'true' if errors.get('status') else 'false' }}">
@@ -110,8 +111,8 @@
         </div>
 
         <div class="actions">
-            <button type="submit" class="button">Save</button>
-            <a class="button secondary" href="{{ url_for('detail_ticket', ticket_id=ticket['id']) }}">Cancel</a>
+            <button type="submit" class="button"><span class="material-symbols-outlined" aria-hidden="true">save</span>Save</button>
+            <a class="button secondary" href="{{ url_for('detail_ticket', ticket_id=ticket['id']) }}"><span class="material-symbols-outlined" aria-hidden="true">close</span>Cancel</a>
         </div>
     </form>
 {% endblock %}

@@ -11,6 +11,7 @@ DATABASE = "tickets.db"
 STATUS_OPTIONS = ["Open", "In Progress", "Resolved", "Closed"]
 
 def validate_ticket_form(form, *, editing=False):
+    """Return field-specific validation errors for ticket input."""
     errors = {}
 
     required_messages = {
@@ -39,6 +40,7 @@ def validate_ticket_form(form, *, editing=False):
 
     for field, limit in {"subject": 120, "description": 1000}.items():
         value = form.get(field, "")
+        # Match the browser's maxlength behavior for non-BMP characters.
         length = len(value.encode("utf-16-le")) // 2
 
         if length > limit:
@@ -60,6 +62,7 @@ def get_db():
     return g.db
 
 
+# Release the request-scoped database connection when the context ends.
 @app.teardown_appcontext
 def close_db(exception):
     db = g.pop("db", None)

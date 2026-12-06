@@ -1,10 +1,17 @@
 {% extends "base.html" %}
 {% block title %}SupportDesk{% endblock %}
 {% block content %}
-    <h1>Support Desk</h1>
-    <p>Need help? Send a ticket and we’ll follow up.</p>
+
+   <!-- Landing hero and primary ticket action. -->
+   <center>
+    <img class="jams-img hero-logo" src="{{ url_for('static', filename='images/jams.png') }}" alt="JAMS">
+    <hr />
+    <h1>JAMS Support Desk - <i>Crack a cold track</i></h1>
+    <p>Need help with your JAMS experience? Submit a support request.</p>
+    <p>Typical Response Time < 2 hours </p>
     <div class="actions">
-        <a class="button" href="{{ url_for('create_ticket') }}">Submit a New ticket</a>
-        <a class="button secondary" href="{{ url_for('list_tickets') }}">View tickets</a>
+        <a class="button" href="{{ url_for('create_ticket') }}"><span class="material-symbols-outlined" aria-hidden="true">add</span>Submit a New Ticket</a>
+       
     </div>
+</center>
 {% endblock %}

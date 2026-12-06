@@ -1,24 +1,21 @@
-/* Shared colors and spacing values used across the app. */
-/* Shared colors and spacing values used across the app. */
+/* Warm brewery-inspired palette shared across the interface. */
 :root {
-    --bg: #f5f5f4;
-    --panel: #ffffff;
-    --text: #111827;
-    --muted: #6b7280;
-    --line: #e5e7eb;
-    /* --button: #111827; */
-    /* --button-text: #ffffff; */
-    --success: #166534;
-    --success-bg: #ecfdf5;
-    --error: #991b1b;
-    --error-bg: #fef2f2;
-    --warning: #92400e;
-    --warning-bg: #fffbeb;
-    /* Adding new styles for Links (Underlined and lue) and buttons (Solid Blue with white text) */
-    --link: #1d4ed8;
-    --link-hover: #1e40af;
-    --button: #1d4ed8;
-    --button-hover: #1e40af;
+    --bg: #faf6ed;
+    --panel: #fffdf8;
+    --panel-raised: #f6efe2;
+    --text: #362719;
+    --muted: #756756;
+    --line: #e7dcc9;
+    --success: #2f6d4b;
+    --success-bg: #e9f3e8;
+    --error: #9b3b32;
+    --error-bg: #fff0e9;
+    --warning: #855414;
+    --warning-bg: #fff4d8;
+    --link: #8a4b13;
+    --link-hover: #60340e;
+    --button: #b86f17;
+    --button-hover: #97550d;
     --button-text: #ffffff;
 }
 
@@ -28,24 +25,33 @@ body {
     margin: 0;
     font-family: Arial, Helvetica, sans-serif;
     color: var(--text);
-    /* Main page background color for the app shell. */
+    background:
+        radial-gradient(ellipse at 50% -20%, rgba(211, 165, 91, 0.18), transparent 55%),
+        var(--bg);
     line-height: 1.5;
 }
 
 img, input, textarea, select, button { font: inherit; }
 
-/* a { color: var(--text); }
-a:hover { text-decoration: underline; } */
+/* Material icons and inline links. */
+.material-symbols-outlined {
+    display: inline-block;
+    font-size: 1.2em;
+    line-height: 1;
+    vertical-align: middle;
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24;
+}
 
 a:not(.button) {
     color: var(--link);
-    text-decoration: underline;
+    text-decoration: none;
     text-underline-offset: 0.2em;
 }
 
 a:not(.button):hover {
     color: var(--link-hover);
-    text-decoration-thickness: 2px;
+    text-decoration: underline;
+    text-decoration-thickness: 1px;
 }
 
 a:focus-visible,
@@ -68,9 +74,11 @@ button:focus-visible {
     padding: 0 1rem;
 }
 
+/* Brand and primary navigation. */
 .topbar {
-    background: var(--panel);
+    background: rgba(255, 253, 248, 0.94);
     border-bottom: 1px solid var(--line);
+    box-shadow: 0 8px 24px rgba(82, 54, 22, 0.06);
 }
 
 .nav {
@@ -80,15 +88,40 @@ button:focus-visible {
     min-height: 64px;
 }
 
+.brand-group {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+}
+
 .brand {
+    color: var(--text);
     font-weight: 700;
+    font-size: 25px;
     letter-spacing: -0.03em;
+    text-decoration: none !important;
+}
+
+.jams-img {
+    width: 100px;
 }
 
 .nav-links {
     display: flex;
+    align-items: center;
     gap: 1rem;
     font-size: 0.95rem;
+}
+
+.nav-links a {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+    color: var(--muted);
+}
+
+.nav-links a:hover {
+    color: var(--text);
 }
 
 main.container {
@@ -145,6 +178,8 @@ p {
     text-align: center;
     text-decoration: none;
     cursor: pointer;
+    gap: 0.45rem;
+    box-shadow: 0 5px 16px rgba(135, 79, 17, 0.18);
 }
 
 .button:hover {
@@ -155,15 +190,16 @@ p {
 }
 
 .button.secondary {
-    background: var(--panel);
-    border-color: var(--link);
-    color: var(--link);
+    background: var(--panel-raised);
+    border-color: var(--line);
+    color: var(--text);
+    box-shadow: none;
 }
 
 .button.secondary:hover {
-    background: var(--bg);
-    border-color: var(--link-hover);
-    color: var(--link-hover);
+    background: #f1e7d6;
+    border-color: #c9b99d;
+    color: var(--text);
 }
 
 /* Form layout for create/edit ticket pages. */
@@ -191,7 +227,13 @@ label {
     display: block;
     margin-bottom: 0.35rem;
     font-size: 0.9rem;
-    color: var(--text);
+    color: #4a3828;
+    font-weight: 600;
+}
+
+label .material-symbols-outlined {
+    margin-right: 0.35rem;
+    color: #a46113;
 }
 
 input,
@@ -201,7 +243,7 @@ select {
     padding: 0.7rem 0.8rem;
     border: 1px solid var(--line);
     border-radius: 0.4rem;
-    background: var(--panel);
+    background: #ffffff;
     color: var(--text);
 }
 
@@ -213,7 +255,7 @@ textarea {
 input:focus,
 textarea:focus,
 select:focus {
-    outline: 2px solid rgba(17, 24, 39, 0.15);
+    outline: 2px solid rgba(184, 111, 23, 0.35);
     outline-offset: 1px;
 }
 
@@ -251,6 +293,7 @@ select:focus {
 }
 
 
+/* Ticket table layout and responsive scrolling. */
 .table-help {
     color: var(--muted);
     font-size: 0.875rem;
@@ -262,7 +305,7 @@ select:focus {
 }
 
 .table-wrapper:focus-visible {
-    outline: 2px solid var(--text);
+    outline: 2px solid var(--link);
     outline-offset: 2px;
 }
 
@@ -270,20 +313,42 @@ select:focus {
     width: 100%;
     min-width: 1000px;
     table-layout: fixed;
-    border-collapse: collapse;
+    border-collapse: separate;
+    border-spacing: 0;
+    background: var(--panel);
+    border: 1px solid var(--line);
+    border-radius: 0.75rem;
+    overflow: hidden;
 }
 
 .table th,
 .table td {
     padding: 0.75rem;
-    border: 1px solid var(--line);
+    border-bottom: 1px solid var(--line);
+    border-right: 1px solid var(--line);
     text-align: left;
     vertical-align: top;
     overflow-wrap: anywhere;
 }
 
 .table th {
-    background: var(--bg);
+    background: #f2e5cf;
+    color: #4a3522;
+    font-size: 0.82rem;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+}
+
+.table tbody tr {
+    transition: background-color 140ms ease;
+}
+
+.table tbody tr:nth-child(even) {
+    background: #fdfaf4;
+}
+
+.table tbody tr:hover {
+    background: #f8efdf;
 }
 
 .table th:nth-child(1) {
@@ -334,18 +399,23 @@ select:focus {
     padding: 1rem;
 }
 
+/* Workflow status colors stay distinct for quick scanning. */
 .badge {
-    display: inline-block;
-    padding: 0.2rem 0.5rem;
-    border-radius: 1px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.3rem;
+    padding: 0.25rem 0.6rem;
+    border-radius: 999px;
     font-size: 0.75rem;
-    border: 1px solid transparent;
+    font-weight: 700;
+    border: 1px solid;
 }
 
-.badge-open { background: #fee2e2; color: #991b1b; border-color: #fecaca; }
-.badge-in-progress { background: #fef3c7; color: #92400e; border-color: #fde68a; }
-.badge-resolved { background: #dcfce7; color: #166534; border-color: #bbf7d0; }
-.badge-closed { background: #f3f4f6; color: #374151; border-color: #e5e7eb; }
+.badge .material-symbols-outlined { font-size: 1.15rem; }
+.badge-open { background: #fff0e9; color: #9b3b32; border-color: #f0c9bd; }
+.badge-in-progress { background: #fff4d8; color: #855414; border-color: #ead29a; }
+.badge-resolved { background: #e9f3e8; color: #2f6d4b; border-color: #c4dec2; }
+.badge-closed { background: #f0ece5; color: #5e5346; border-color: #dcd2c2; }
 
 .flash-list {
     margin-bottom: 1rem;
@@ -360,13 +430,13 @@ select:focus {
 
 .flash.success {
     background: var(--success-bg);
-    border-color: #a7f3d0;
+    border-color: #c4dec2;
     color: var(--success);
 }
 
 .flash.error {
     background: var(--error-bg);
-    border-color: #fecaca;
+    border-color: #f0c9bd;
     color: var(--error);
 }
 
@@ -378,7 +448,7 @@ select:focus {
 }
 
 .invalid {
-    border-color: #dc2626;
+    border-color: #c74e41;
 }
 
 /* Small-screen layout adjustments. */
@@ -392,7 +462,22 @@ select:focus {
 
     .nav-links {
         gap: 0.75rem;
+        flex-wrap: wrap;
     }
+
+    .nav-links a {
+        font-size: 0.9rem;
+    }
+
+    .brand-group {
+        gap: 0.5rem;
+    }
+}
+
+.hero-logo {
+    width: 300px;
+    max-width: 80%;
+    filter: drop-shadow(0 10px 24px rgba(82, 54, 22, 0.18));
 }
 
 .ticket-details {
